@@ -1,0 +1,42 @@
+@use 'styles/vars' as *;
+
+.ColorPalette {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__scheme {
+    padding: 16px;
+    border: 1px solid;
+    border-radius: 16px;
+  }
+
+  &__group {
+    margin-top: 16px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+}
+
+.Swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__sample {
+    height: 56px;
+    border: 1px solid $page-border;
+    border-radius: 12px;
+  }
+
+  &__value {
+    color: inherit;
+    opacity: 0.72;
+    word-break: break-all;
+  }
+}

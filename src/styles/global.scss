@@ -1,0 +1,44 @@
+@use 'vendor/animate' as *;
+@use 'fonts' as *;
+@use 'vars' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  // Ровно 100% высоты окна даёт лишний пиксель и пустой скролл документа.
+  overflow: hidden;
+}
+
+body {
+  height: inherit; // height 100% (from html)
+  margin: 0;
+  overflow: hidden;
+  color: $text-primary;
+  background-color: $page-background;
+  font-family: 'Nunito Sans', 'SB Sans Interface', Roboto, Arial, sans-serif;
+
+  // fonts fallback
+  // font-family:
+  //   -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+  //   'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  // -webkit-font-smoothing: antialiased;
+  // -moz-osx-font-smoothing: grayscale;
+
+  & > #root {
+    height: inherit; // 100% (from body)
+    overflow: hidden;
+    // rewrite classes
+    // & > div {
+    //   &.main {}
+    //   &.sprints {}
+    //   &.boards {}
+    //   &.performers {}
+    //   &.worklogs {}
+    // }
+  }
+}

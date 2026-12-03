@@ -1,0 +1,6 @@
+<svg width="16px" height="16px" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1.5" y="1.5" width="21" height="16.23" rx="1.91" fill="none" stroke="#9199A3" stroke-width="1.91px" stroke-miterlimit="10" />
+  <line x1="12" y1="22.5" x2="12" y2="17.73" fill="none" stroke="#9199A3" stroke-width="1.91px" stroke-miterlimit="10" />
+  <line x1="16.77" y1="22.5" x2="7.23" y2="22.5" fill="none" stroke="#9199A3" stroke-width="1.91px" stroke-miterlimit="10" />
+  <polyline fill="none" stroke="#9199A3" points="8.18 11.04 11.04 8.18 12.96 10.09 15.82 7.23" stroke-width="1.91px" stroke-linecap="square" stroke-miterlimit="10" />
+</svg>

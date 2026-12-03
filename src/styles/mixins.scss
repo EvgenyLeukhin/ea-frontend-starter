@@ -1,0 +1,32 @@
+@use 'vars' as *;
+
+@mixin customScrollBar($color) {
+  // scrollbar track width
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  // scrollbar track background (полоска)
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  // scrollbar thumb (бегунок)
+  &::-webkit-scrollbar-thumb {
+    background-color: $color;
+    border-radius: 8px;
+  }
+}
+
+@mixin table-cell($value) {
+  width: $value;
+  min-width: $value;
+  flex-basis: $value;
+}
+
+@mixin make-white-block {
+  background: $page-paper;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}

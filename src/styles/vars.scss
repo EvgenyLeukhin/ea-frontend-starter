@@ -1,0 +1,29 @@
+$duration: 230ms;
+
+// colors
+$accent: var(--mui-palette-primary-main);
+$success: var(--mui-palette-success-main);
+$warning: var(--mui-palette-warning-main);
+$danger: var(--mui-palette-error-main);
+$info: var(--mui-palette-info-main);
+
+// text
+$text-primary: var(--mui-palette-text-primary);
+$text-secondary: var(--mui-palette-text-secondary);
+
+// sidebar
+$sidebar-text-color: var(--mui-palette-sidebar-text);
+$sidebar-background: var(--mui-palette-sidebar-background);
+$sidebar-text-hover: var(--mui-palette-sidebar-textHover);
+
+// page
+$page-background: var(--mui-palette-background-default);
+$page-paper: var(--mui-palette-background-paper);
+$page-border: var(--mui-palette-divider);
+
+// other
+$selected-color: var(--mui-palette-action-selected);
+$overlay: rgb(var(--mui-palette-background-defaultChannel) / 0.75);
+$shadow: rgb(var(--mui-palette-shadow-mainChannel) / 0.45);
+$shadow-soft: rgb(var(--mui-palette-shadow-mainChannel) / 0.1);
+$decoration-gradient: var(--mui-palette-decoration-gradient);

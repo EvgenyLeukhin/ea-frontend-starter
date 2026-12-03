@@ -1,0 +1,63 @@
+@use 'styles/animations' as *;
+@use 'styles/vars' as *;
+
+.LoginForm {
+  flex-basis: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__container {
+    position: relative;
+    border-radius: 16px !important;
+    padding: 32px 32px 24px;
+    box-shadow: 0 8px 32px $shadow !important;
+
+    &.shake {
+      animation-name: shake;
+      animation-duration: 1s;
+    }
+
+    h2 {
+      color: $text-secondary;
+      font-size: 36px;
+      font-weight: 300;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .loading {
+      background-color: $overlay;
+      border-radius: 16px;
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__image {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  &__field {
+    :global(.MuiInputBase-input:-webkit-autofill) {
+      -webkit-box-shadow: 0 0 0 1000px $page-paper inset;
+      -webkit-text-fill-color: $text-primary;
+      caret-color: inherit;
+      transition: background-color 9999s ease-in-out 0s;
+    }
+
+    &:global(:has(.MuiInputBase-input:-webkit-autofill)) {
+      :global(.MuiInputLabel-root) {
+        transform: translate(14px, -9px) scale(0.75);
+      }
+    }
+  }
+}

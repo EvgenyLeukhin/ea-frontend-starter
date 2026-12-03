@@ -1,0 +1,37 @@
+@use 'styles/vars' as *;
+
+.MainLayout {
+  display: flex;
+  height: 100%;
+  overflow-x: hidden;
+
+  &__loader {
+    position: fixed;
+    // выше MUI Modal (1300), ниже Snackbar (1500 в AlertSnackbar)
+    z-index: 1400;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $overlay;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  & > main {
+    flex-grow: 1;
+    overflow-x: auto;
+    & > section {
+      padding: 15px;
+    }
+  }
+
+  // если нужно кастомизировать сетку страниц
+  &__home,
+  &__second,
+  &__third {
+    color: inherit;
+  }
+}

@@ -1,0 +1,15 @@
+@use 'styles/vars' as *;
+
+.Loader {
+  position: absolute;
+  z-index: 200;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $overlay;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

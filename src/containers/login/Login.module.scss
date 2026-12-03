@@ -1,0 +1,19 @@
+@use 'styles/vars' as *;
+
+.Login {
+  padding: 15px;
+  height: 100vh;
+  overflow: hidden;
+
+  &__layout {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    max-width: 1500px;
+  }
+}

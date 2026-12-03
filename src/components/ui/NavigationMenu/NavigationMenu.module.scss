@@ -1,0 +1,204 @@
+@use 'styles/vars' as *;
+
+.NavigationMenu {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid $page-border;
+  background-color: $sidebar-background;
+  flex-shrink: 0;
+  flex-grow: 0;
+  overflow: hidden;
+  transition: width $duration ease;
+
+  &.isToggled &__link span {
+    opacity: 1;
+  }
+
+  &.isToggled &__profile {
+    opacity: 1;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    transition: width $duration ease;
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__toggler {
+    position: relative;
+    display: flex;
+    flex-basis: 50px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    justify-content: start;
+    padding-top: 10px;
+    i {
+      background-color: $sidebar-text-color;
+      mask-image: url('../../../assets/icons/menu/arrow-grey-right.svg');
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-image: url('../../../assets/icons/menu/arrow-grey-right.svg');
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      flex-basis: var(--sidebar-width-small);
+      flex-shrink: 0;
+      transition: all $duration;
+    }
+
+    &.isToggled i {
+      // custom css-vars magic
+      transform: translateX(
+          calc(var(--sidebar-width-big) - var(--sidebar-width-small) - 1px)
+        )
+        rotate(180deg);
+    }
+
+    &:hover {
+      cursor: pointer;
+
+      i {
+        background-color: $sidebar-text-hover;
+      }
+    }
+  }
+
+  &__profile {
+    position: absolute;
+    top: 5px;
+    left: 17px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $duration;
+
+    &__avatar {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      border: 2px solid $accent;
+    }
+
+    .profileName {
+      color: $sidebar-text-hover;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25rem;
+      letter-spacing: 0.03em;
+
+      span {
+        font-size: 14px;
+        color: $sidebar-text-color;
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    color: $sidebar-text-color;
+    text-decoration: none;
+    height: 34px;
+    padding-left: 25px;
+    padding-right: 25px;
+    margin-bottom: 10px;
+
+    &:hover {
+      span {
+        color: $sidebar-text-hover;
+        font-weight: bold;
+      }
+
+      i.maskIcon {
+        background-color: $sidebar-text-hover;
+      }
+    }
+
+    &.opacity {
+      opacity: 0.33;
+      pointer-events: none;
+      cursor: default;
+      &::selection {
+        background-color: transparent;
+      }
+    }
+
+    i {
+      width: 24px;
+      height: 24px;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin-right: 13px;
+      flex-shrink: 0;
+      background-size: 24px auto;
+
+      &.maskIcon {
+        background-color: $sidebar-text-color;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 24px auto;
+        transition: all $duration;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        -webkit-mask-size: 24px auto;
+      }
+    }
+
+    span {
+      height: 21px;
+      line-height: 21px;
+      overflow: hidden;
+      white-space: pre;
+      opacity: 0;
+      transition: all $duration;
+    }
+
+    &.isActive {
+      font-weight: bold;
+      cursor: default;
+
+      span {
+        color: $accent;
+      }
+
+      i.maskIcon {
+        background-color: $accent;
+      }
+    }
+  }
+
+  &__bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+
+    i.maskIcon {
+      mask-size: 20px auto;
+      -webkit-mask-size: 20px auto;
+    }
+  }
+}

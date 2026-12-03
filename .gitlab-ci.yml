@@ -1,0 +1,47 @@
+include:
+  - project: devops/shared/gitlab-pipelines/front-common-pipeline
+    file: '.front-common-pipeline.yml'
+
+variables:
+  GIT_SUBMODULE_STRATEGY: none
+  # Переменные для сборки
+  # npm install падает: TypeScript 7 не входит в peer @typescript-eslint/parser.
+  # В репозитории есть yarn.lock, lock-файла npm нет.
+  PACKAGE_MANAGER: yarn
+  BUILD_DIR: dist
+  NPM_SCOPES: '@npm-registry'
+  # Переменные для сборки образов
+  BASE_IMAGE: ${NGINX_IMAGE}
+  DOCKERFILE_PATH: ${CI_PROJECT_DIR}/.docker/Dockerfile
+  IMAGE_TAG: ${CI_COMMIT_SHORT_SHA}
+  # Переменные для деплоя
+  VALUES_REPO: ${CI_PROJECT_NAMESPACE}/<project-name>-cd
+  VALUES_REPO_BRANCH: main
+  TAG_KEY: .global.image.tag
+  NEW_IMAGE_TAG: ${CI_COMMIT_SHORT_SHA}
+
+Build-src:
+  variables:
+    BUILD_STAGE_IMAGE: $NODEJS_IMAGE_STAGE
+  rules:
+    - if: '$SKIP_BUILD_SRC == "true"'
+      when: never
+    - if: '$IMAGE_TAG == null || $IMAGE_TAG == "" || $IMAGE_TAG == "null"'
+      when: on_success
+      variables:
+        BUILD_STAGE_IMAGE: $NODEJS_IMAGE_STAGE
+    - if: $CI_COMMIT_TAG
+      when: on_success
+      variables:
+        BUILD_STAGE_IMAGE: $NODEJS_IMAGE # по тегу — обычный образ
+    - !reference [.common_rules, rules]
+
+Deploy-commit:
+  variables:
+    VALUES_FILE_NAME: ''
+    VALUES_FILE_PATH: ${CI_PROJECT_NAME}-stage/${CI_COMMIT_REF_NAME}.yaml
+
+Deploy-prod:
+  variables:
+    VALUES_FILE_NAME: ''
+    VALUES_FILE_PATH: ${CI_PROJECT_NAME}-prod/production.yaml

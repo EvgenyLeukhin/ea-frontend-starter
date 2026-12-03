@@ -1,0 +1,28 @@
+@use 'styles/vars' as *;
+
+.Logo {
+  flex-basis: 50%;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+
+  & > img {
+    width: 387px;
+    height: 95px;
+    transition-property: filter;
+    transition-duration: $duration;
+    transition-timing-function: ease-in-out;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-top: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: 'Nunito Sans', Roboto, Arial, sans-serif;
+    color: $text-secondary;
+  }
+}

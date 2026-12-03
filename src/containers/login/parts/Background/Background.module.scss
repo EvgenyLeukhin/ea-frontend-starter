@@ -1,0 +1,33 @@
+@use 'styles/vars' as *;
+@use 'styles/animations' as *;
+
+.Background {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    margin-top: -603px;
+    width: 1206.567px;
+    height: 1260.527px;
+    transform: skew(10deg) rotate(-90.196deg);
+    opacity: 0.6;
+    border-radius: 1260.527px;
+    background: $decoration-gradient;
+    filter: blur(175px);
+  }
+
+  &.fadeOut {
+    animation-name: fadeOut;
+    animation-delay: 1100ms;
+    animation-duration: 200ms;
+    animation-fill-mode: forwards;
+  }
+}

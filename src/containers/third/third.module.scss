@@ -1,0 +1,10 @@
+.third {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 30px);
+
+  &__paper {
+    padding: 24px;
+    border-radius: 16px;
+  }
+}
